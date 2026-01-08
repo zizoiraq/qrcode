@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مولد رمز QR مع شعار</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    direction: rtl;
+    padding: 20px;
+}
+
+header {
+    background: rgba(255,255,255,0.95);
+    color: #667eea;
+    padding: 20px;
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.container {
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.box {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.input-group {
+    margin-bottom: 15px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #333;
+    font-weight: 600;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 12px 15px;
+    font-size: 16px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    transition: border-color 0.3s;
+}
+
+input[type="text"]:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+.btn {
+    width: 100%;
+    padding: 14px;
+    margin-top: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-primary {
+    background: #667eea;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #5568d3;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.btn-success {
+    background: #48bb78;
+    color: white;
+}
+
+.btn-success:hover {
+    background: #38a169;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(72, 187, 120, 0.4);
+}
+
+.btn-secondary {
+    background: #718096;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: #4a5568;
+}
+
+.logo-upload-area {
+    border: 2px dashed #cbd5e0;
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    margin: 15px 0;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.logo-upload-area:hover {
+    border-color: #667eea;
+    background: #f7fafc;
+}
+
+.logo-preview {
+    margin-top: 15px;
+    text-align: center;
+}
+
+.logo-preview img {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    border-radius: 8px;
+    border: 2px solid #e0e0e0;
+    padding: 5px;
+    background: white;
+}
+
+#qrContainer {
+    margin-top: 25px;
+    text-align: center;
+    min-height: 320px;
+    position: relative;
+}
+
+#qrDisplay {
+    display: inline-block;
+    position: relative;
+    padding: 10px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+#qrDisplay canvas {
+    display: block;
+    border-radius: 8px;
+}
+
+#qrDisplay .logo-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60px;
+    height: 60px;
+    background: white;
+    border-radius: 8px;
+    padding: 5px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+#qrDisplay .logo-overlay img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 4px;
+}
+
+.alert {
+    padding: 12px;
+    border-radius: 8px;
+    margin: 15px 0;
+    font-size: 14px;
+}
+
+.alert-success {
+    background: #c6f6d5;
+    color: #22543d;
+    border: 1px solid #9ae6b4;
+}
+
+.alert-error {
+    background: #fed7d7;
+    color: #742a2a;
+    border: 1px solid #fc8181;
+}
+
+.hidden {
+    display: none;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div style="font-size: 15px; font-weight: 600; line-height: 1.8; margin-bottom: 15px;">
+            Northern Technical University<br>
+            Technical Engineering College - Mosul<br>
+            Chemical and Petroleum Industries Technologies Engineering<br>
+            <span style="opacity: 0.9;">Designed by: Azam Isam</span>
+        </div>
+        <div style="font-size: 28px; font-weight: bold; border-top: 2px solid rgba(102, 126, 234, 0.3); padding-top: 15px;">
+QR Code Generator        </div>
+    </header>
+
+    <div class="box">
+        <div class="input-group">
+            <label>النص أو الرابط:</label>
+            <input type="text" id="textInput" placeholder="أدخل الرابط أو النص هنا...">
+        </div>
+
+        <div class="input-group">
+            <label>اسم الملف (اختياري):</label>
+            <input type="text" id="filenameInput" placeholder="qr-code">
+        </div>
+
+        <div class="logo-upload-area" onclick="document.getElementById('logoInput').click()">
+            <div>📁 اضغط لرفع شعار ليكون بوسط ال QR  (اختياري)</div>
+            <small style="color: #718096;">PNG, JPG, أو SVG</small>
+        </div>
+        <input type="file" id="logoInput" accept="image/*" style="display:none">
+
+        <div id="logoPreview" class="logo-preview hidden"></div>
+
+        <button class="btn btn-primary" onclick="generateQR()">
+            ✨ توليد رمز QR
+        </button>
+
+        <button class="btn btn-success hidden" id="downloadBtn" onclick="downloadQR()">
+            💾 تحميل الصورة
+        </button>
+
+        <div id="alertBox" class="hidden"></div>
+
+        <div id="qrContainer"></div>
+    </div>
+</div>
+
+<script>
+let logoDataURL = null;
+
+// التعامل مع رفع الشعار
+document.getElementById('logoInput').addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    if (!file.type.startsWith('image/')) {
+        showAlert('يرجى رفع ملف صورة صحيح', 'error');
+        return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = function(event) {
+        logoDataURL = event.target.result;
+        
+        const preview = document.getElementById('logoPreview');
+        preview.innerHTML = `
+            <img src="${logoDataURL}" alt="Logo">
+            <div style="color: #48bb78; margin-top: 8px;">✓ تم رفع الشعار بنجاح</div>
+        `;
+        preview.classList.remove('hidden');
+        
+        showAlert('تم رفع الشعار بنجاح!', 'success');
+    };
+    reader.onerror = function() {
+        showAlert('حدث خطأ أثناء قراءة الملف', 'error');
+    };
+    reader.readAsDataURL(file);
+});
+
+// توليد رمز QR
+function generateQR() {
+    const text = document.getElementById('textInput').value.trim();
+    
+    if (!text) {
+        showAlert('يرجى إدخال نص أو رابط', 'error');
+        return;
+    }
+
+    const container = document.getElementById('qrContainer');
+    container.innerHTML = '<div id="qrDisplay"></div>';
+    
+    const qrDisplay = document.getElementById('qrDisplay');
+    
+    try {
+        new QRCode(qrDisplay, {
+            text: text,
+            width: 300,
+            height: 300,
+            colorDark: "#000000",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.H
+        });
+
+        // إضافة الشعار إذا كان موجوداً
+        if (logoDataURL) {
+            setTimeout(() => {
+                const logoDiv = document.createElement('div');
+                logoDiv.className = 'logo-overlay';
+                logoDiv.innerHTML = `<img src="${logoDataURL}" alt="Logo">`;
+                qrDisplay.appendChild(logoDiv);
+            }, 100);
+        }
+
+        // إظهار زر التحميل
+        document.getElementById('downloadBtn').classList.remove('hidden');
+        showAlert('تم توليد رمز QR بنجاح!', 'success');
+        
+    } catch (error) {
+        showAlert('حدث خطأ أثناء توليد رمز QR', 'error');
+        console.error(error);
+    }
+}
+
+// تحميل الصورة
+function downloadQR() {
+    const qrDisplay = document.getElementById('qrDisplay');
+    const qrCanvas = qrDisplay.querySelector('canvas');
+    
+    if (!qrCanvas) {
+        showAlert('لم يتم العثور على رمز QR للتحميل', 'error');
+        return;
+    }
+
+    // إنشاء canvas جديد للدمج
+    const finalCanvas = document.createElement('canvas');
+    finalCanvas.width = 300;
+    finalCanvas.height = 300;
+    const ctx = finalCanvas.getContext('2d');
+
+    // رسم رمز QR
+    ctx.fillStyle = 'white';
+    ctx.fillRect(0, 0, 300, 300);
+    ctx.drawImage(qrCanvas, 0, 0, 300, 300);
+
+    // إذا كان هناك شعار، ارسمه
+    if (logoDataURL) {
+        const logoImg = new Image();
+        logoImg.onload = function() {
+            const logoSize = 60;
+            const x = (300 - logoSize) / 2;
+            const y = (300 - logoSize) / 2;
+            
+            // خلفية بيضاء للشعار
+            ctx.fillStyle = 'white';
+            ctx.fillRect(x - 5, y - 5, logoSize + 10, logoSize + 10);
+            
+            // رسم الشعار
+            ctx.drawImage(logoImg, x, y, logoSize, logoSize);
+            
+            // تحميل الصورة
+            downloadImage(finalCanvas);
+        };
+        logoImg.onerror = function() {
+            // إذا فشل تحميل الشعار، احفظ بدونه
+            downloadImage(finalCanvas);
+        };
+        logoImg.src = logoDataURL;
+    } else {
+        // لا يوجد شعار، احفظ مباشرة
+        downloadImage(finalCanvas);
+    }
+}
+
+function downloadImage(canvas) {
+    const filename = document.getElementById('filenameInput').value.trim() || 'qr-code';
+    
+    canvas.toBlob(function(blob) {
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = filename + '.png';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        
+        showAlert('تم تحميل الصورة بنجاح!', 'success');
+    }, 'image/png');
+}
+
+function showAlert(message, type) {
+    const alertBox = document.getElementById('alertBox');
+    alertBox.className = `alert alert-${type}`;
+    alertBox.textContent = message;
+    alertBox.classList.remove('hidden');
+    
+    setTimeout(() => {
+        alertBox.classList.add('hidden');
+    }, 3000);
+}
+</script>
+
+</body>
+</html>
